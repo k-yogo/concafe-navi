@@ -77,21 +77,23 @@ export default function Home() {
             type="text"
             value={query}
             onChange={e => setQuery(e.target.value)}
+            onKeyDown={e => e.key === 'Enter' && !e.nativeEvent.isComposing && !isLoading && handleSearch()}
             placeholder="どんな雰囲気が好きですか？"
             className="flex-1 bg-white border border-pink-200 rounded-lg px-4 py-2 outline-none focus:border-pink-400 text-gray-800 placeholder:text-gray-400"
           />
           <button
             onClick={handleSearch}
             disabled={isLoading}
-            className={`text-white px-6 py-2 rounded-lg w-28 text-center transition-all duration-300 active:scale-95 whitespace-nowrap ${isLoading ? 'bg-pink-600 cursor-not-allowed' : 'bg-pink-500 hover:bg-pink-600 cursor-pointer'}`}
+            className={`text-white px-6 py-2 rounded-lg transition-all duration-300 active:scale-95 ${isLoading ? 'bg-pink-500 cursor-not-allowed' : 'bg-pink-500 hover:bg-pink-600 cursor-pointer'}`}
           >
-            {isLoading
-              ? <span className="inline-flex justify-center w-full">探し中<span className="w-6 text-left">{dots}</span></span>
-              : '探す'
-            }
+            探す
           </button>
         </div>
       </div>
+
+      {isLoading && (
+        <p className="mt-8 text-pink-400 text-sm">おすすめを探しています<span className="inline-block w-6 text-left">{dots}</span></p>
+      )}
 
       {shop && (
         <>

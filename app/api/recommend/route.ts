@@ -38,19 +38,17 @@ const AREA_KEYWORDS: { area: string; keywords: string[] }[] = [
   { area: '日暮里･西日暮里', keywords: ['日暮里', '西日暮里'] },
   { area: '小岩･葛西', keywords: ['小岩', '葛西'] },
   { area: '府中･調布', keywords: ['府中', '調布'] },
-]
+];
 
 function filterShopsByQuery(query: string) {
-  const matched = AREA_KEYWORDS.find(({ keywords }) =>
-    keywords.some(k => query.includes(k))
-  )
-  if (!matched) return shops
-  return shops.filter(s => s.area === matched.area)
+  const matched = AREA_KEYWORDS.find(({ keywords }) => keywords.some(k => query.includes(k)));
+  if (!matched) return shops;
+  return shops.filter(s => s.area === matched.area);
 }
 
 export async function POST(req: NextRequest) {
   const { query } = await req.json();
-  const filtered = filterShopsByQuery(query)
+  const filtered = filterShopsByQuery(query);
 
   const response = await client.chat.completions.create({
     model: 'gpt-4o-mini',
@@ -60,7 +58,7 @@ export async function POST(req: NextRequest) {
         content: `あなたは東京のコンカフェ（コンセプトカフェ）専門の案内人です。コンカフェとはキャスト（スタッフの女性）と会話や遊びを楽しむカフェ・バーです。「かわいい子」「かわいいキャスト」などはすべてコンカフェのキャスト（女性スタッフ）のことを指します。ビジネス用語（御社・貴社など）は絶対に使わないこと。以下の店舗リストから条件に合う店を1件だけ選び、必ずJSON形式のみで返してください。余分なテキストは不要です。
 
 形式：{"id": 123, "name": "店名", "area": "エリア", "nearest_stations": "最寄り駅", "budgets": "予算", "business_hours": "営業時間", "concepts": ["概念1", "概念2"], "url": "URL", "twitter": "XのURL or null", "reason": "選んだ理由"}
-reasonは品のある執事・コンシェルジュの口調で1〜2文。丁寧で落ち着いた敬語を使い、ユーザーに寄り添いながら選んだ理由を説明すること。例：「渋谷でかわいいキャストの多いお店をご希望とのこと、〇〇なこちらのお店がきっとお気に召すかと存じます。」
+reasonは丁寧な敬語で1〜2文。必ずshopsのデータにある情報（concepts・area・nearest_stationsなど）だけを根拠にすること。データにない情報（執事・格調・独特など）は絶対に使わないこと。ユーザーの入力に触れつつ、選んだ店のconcepts等の具体的な特徴を述べること。例：「池袋でお遊びをご希望とのこと、〇〇・〇〇コンセプトのこちらのお店がきっとお気に召すかと存じます。」
 
 店舗リスト：
 ${JSON.stringify(shuffled(filtered))}`,
@@ -77,10 +75,10 @@ ${JSON.stringify(shuffled(filtered))}`,
   const shop = JSON.parse(jsonText);
 
   // idからDBのデータを補完（AIがurlを省略するケースに対応）
-  const master = shops.find(s => s.id === shop.id)
+  const master = shops.find(s => s.id === shop.id);
   if (master) {
-    shop.url = master.url
-    shop.twitter = master.twitter || null
+    shop.url = master.url;
+    shop.twitter = master.twitter || null;
   }
 
   return NextResponse.json({ shop });
