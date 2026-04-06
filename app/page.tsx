@@ -78,7 +78,7 @@ export default function Home() {
             value={query}
             onChange={e => setQuery(e.target.value)}
             placeholder="どんな雰囲気が好きですか？"
-            className="flex-1 bg-white border border-pink-200 rounded-lg px-4 py-2 outline-none focus:border-pink-400"
+            className="flex-1 bg-white border border-pink-200 rounded-lg px-4 py-2 outline-none focus:border-pink-400 text-gray-800 placeholder:text-gray-400"
           />
           <button
             onClick={handleSearch}
