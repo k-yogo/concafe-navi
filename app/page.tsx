@@ -38,12 +38,11 @@ export default function Home() {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => setVisible(true));
     });
-    const reason = shop.reason ?? '';
     let i = 0;
     const timer = setInterval(() => {
-      setDisplayedReason(reason.slice(0, i + 1));
+      setDisplayedReason(shop.reason.slice(0, i + 1));
       i++;
-      if (i >= reason.length) clearInterval(timer);
+      if (i >= shop.reason.length) clearInterval(timer);
     }, 40);
     return () => clearInterval(timer);
   }, [shop]);
@@ -64,12 +63,12 @@ export default function Home() {
   const hasResult = mounted && (shop || isLoading);
 
   return (
-    <main className="min-h-screen bg-pink-50 flex flex-col items-center p-8">
+    <main className="min-h-screen bg-pink-50 flex flex-col items-center p-6">
       <div
         className="w-full max-w-lg flex flex-col items-center transition-all duration-500"
         style={{ marginTop: hasResult ? '6rem' : '35vh' }}
       >
-        <h1 className="mb-8 text-4xl font-black tracking-widest text-pink-500">
+        <h1 className="mb-8 text-3xl md:text-4xl font-black tracking-widest text-pink-500 text-center">
           東京コンカフェナビ
         </h1>
 
