@@ -100,7 +100,7 @@ export default function Home() {
           <button
             onClick={handleSearch}
             disabled={isLoading}
-            className={`text-white px-6 py-2 rounded-lg transition-all duration-300 active:scale-95 ${isLoading ? 'bg-pink-500 cursor-not-allowed' : 'bg-pink-500 hover:bg-pink-600 cursor-pointer'}`}
+            className={`text-white px-6 py-2 rounded-lg transition-all duration-300 active:scale-95 ${isLoading ? 'bg-pink-300 cursor-not-allowed' : 'bg-pink-500 hover:bg-pink-600 cursor-pointer'}`}
           >
             探す
           </button>
