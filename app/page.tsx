@@ -38,11 +38,12 @@ export default function Home() {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => setVisible(true));
     });
+    const reason = shop.reason ?? '';
     let i = 0;
     const timer = setInterval(() => {
-      setDisplayedReason(shop.reason.slice(0, i + 1));
+      setDisplayedReason(reason.slice(0, i + 1));
       i++;
-      if (i >= shop.reason.length) clearInterval(timer);
+      if (i >= reason.length) clearInterval(timer);
     }, 40);
     return () => clearInterval(timer);
   }, [shop]);
