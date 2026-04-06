@@ -68,7 +68,7 @@ export default function Home() {
         className="w-full max-w-lg flex flex-col items-center transition-all duration-500"
         style={{ marginTop: hasResult ? '6rem' : '35vh' }}
       >
-        <h1 className="mb-8 text-3xl md:text-4xl font-black tracking-widest text-pink-500 text-center">
+        <h1 className="mb-8 text-3xl sm:text-4xl font-black tracking-widest text-pink-500 text-center">
           東京コンカフェナビ
         </h1>
 
@@ -127,7 +127,7 @@ export default function Home() {
                 </div>
               )}
             </dl>
-            <div className="flex gap-4 mt-4">
+            <div className="flex flex-col sm:flex-row gap-2 sm:gap-4 mt-4">
               <a href={shop.url} target="_blank" rel="noopener noreferrer" className="text-pink-500 text-sm hover:underline">
                 con-cafe.jp で見る →
               </a>
