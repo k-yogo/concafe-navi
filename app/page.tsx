@@ -68,19 +68,33 @@ export default function Home() {
         className="w-full max-w-lg flex flex-col items-center transition-all duration-500"
         style={{ marginTop: hasResult ? '6rem' : '35vh' }}
       >
-        <h1 className="mb-8 text-3xl sm:text-4xl font-black tracking-widest text-pink-500 text-center">
+        <button
+          onClick={() => { setShop(null); setQuery(''); setDisplayedReason(''); }}
+          className="mb-8 text-3xl sm:text-4xl font-black tracking-widest text-pink-500 text-center cursor-pointer"
+        >
           東京コンカフェナビ
-        </h1>
+        </button>
 
         <div className="w-full flex gap-2">
-          <input
-            type="text"
-            value={query}
-            onChange={e => setQuery(e.target.value)}
-            onKeyDown={e => e.key === 'Enter' && !e.nativeEvent.isComposing && !isLoading && handleSearch()}
-            placeholder="どんな雰囲気が好きですか？"
-            className="flex-1 bg-white border border-pink-200 rounded-lg px-4 py-2 outline-none focus:border-pink-400 text-gray-800 placeholder:text-gray-400"
-          />
+          <div className="relative flex-1">
+            <input
+              type="text"
+              value={query}
+              onChange={e => setQuery(e.target.value)}
+              onKeyDown={e => e.key === 'Enter' && !e.nativeEvent.isComposing && !isLoading && handleSearch()}
+              placeholder="どんな雰囲気が好きですか？"
+              disabled={isLoading}
+              className="w-full bg-white border border-pink-200 rounded-lg px-4 py-2 pr-8 outline-none focus:border-pink-400 text-gray-800 placeholder:text-gray-400 disabled:opacity-50"
+            />
+            {query && !isLoading && (
+              <button
+                onClick={() => setQuery('')}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer"
+              >
+                ✕
+              </button>
+            )}
+          </div>
           <button
             onClick={handleSearch}
             disabled={isLoading}
