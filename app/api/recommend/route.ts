@@ -87,7 +87,7 @@ ${JSON.stringify(shuffled(filtered))}`,
   const shop = parsed;
   const master = shops.find(s => s.id === shop.id);
   if (!master) {
-    return NextResponse.json({ error: 'not_found' });
+    return NextResponse.json({ error: 'not_found', reason: shop.reason ?? '' });
   }
   shop.url = master.url;
   shop.twitter = master.twitter || null;

@@ -70,7 +70,11 @@ export default function Home() {
     });
     const data = await res.json();
     if (data.error) {
-      setError('コンカフェ探しに関する内容を入力してください。');
+      if (data.error === 'not_found') {
+        setError('ご希望のエリアには該当するお店が見つかりませんでした。他のエリアや条件でお試しください。');
+      } else {
+        setError('お探しのお店が見つかりませんでした。別の条件でお試しください。');
+      }
       setShop(null);
     } else {
       setError(null);
