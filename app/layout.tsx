@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://concafe-navi.vercel.app'),
   title: "東京コンカフェナビ",
-  description: "AIが東京のコンカフェ・メイドカフェを1件おすすめしてくれるWebアプリ",
+  description: "AIが東京のコンカフェを1件おすすめしてくれるWebアプリ",
 };
 
 export default function RootLayout({
