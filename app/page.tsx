@@ -131,7 +131,7 @@ export default function Home() {
         <>
           <p className="mt-8 w-full max-w-lg text-sm text-pink-500">{displayedReason}</p>
           <div
-            className="mt-4 w-full max-w-lg bg-white rounded-xl shadow p-6 transition-all duration-500"
+            className="mt-4 mb-48 w-full max-w-lg bg-white rounded-xl shadow p-6 transition-all duration-500"
             style={{ opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(12px)' }}
           >
             <div className="flex flex-wrap gap-1 mb-3">
