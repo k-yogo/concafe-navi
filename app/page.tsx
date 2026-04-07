@@ -23,10 +23,15 @@ export default function Home() {
   const [mounted, setMounted] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  useEffect(() => { setMounted(true); }, []);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
-    if (!isLoading) { setDots(''); return; }
+    if (!isLoading) {
+      setDots('');
+      return;
+    }
     const timer = setInterval(() => {
       setDots(d => (d.length >= 3 ? '' : d + '.'));
     }, 400);
@@ -34,7 +39,10 @@ export default function Home() {
   }, [isLoading]);
 
   useEffect(() => {
-    if (!shop) { setVisible(false); return; }
+    if (!shop) {
+      setVisible(false);
+      return;
+    }
     setVisible(false);
     setDisplayedReason('');
     requestAnimationFrame(() => {
@@ -75,14 +83,14 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-pink-50 flex flex-col items-center p-6">
-      <div
-        className="w-full max-w-lg flex flex-col items-center transition-all duration-500"
-        style={{ marginTop: hasResult ? '6rem' : '35vh' }}
-      >
+      <div className="w-full max-w-lg flex flex-col items-center transition-all duration-500" style={{ marginTop: hasResult ? '6rem' : '35vh' }}>
         <button
-          onClick={() => { setShop(null); setQuery(''); setDisplayedReason(''); }}
-          className="mb-8 text-3xl sm:text-4xl font-black tracking-widest text-pink-500 text-center cursor-pointer"
-        >
+          onClick={() => {
+            setShop(null);
+            setQuery('');
+            setDisplayedReason('');
+          }}
+          className="mb-8 text-3xl sm:text-4xl font-black tracking-wider text-pink-500 text-center cursor-pointer">
           東京コンカフェナビ
         </button>
 
@@ -90,59 +98,41 @@ export default function Home() {
 
         <div className="w-full flex gap-2">
           <div className="relative flex-1">
-            <input
-              type="text"
-              value={query}
-              onChange={e => setQuery(e.target.value)}
-              onKeyDown={e => e.key === 'Enter' && !e.nativeEvent.isComposing && !isLoading && handleSearch()}
-              placeholder="行きたいコンカフェは？"
-              ref={inputRef}
-              disabled={isLoading}
-              className="w-full bg-white border border-pink-200 rounded-lg px-4 py-2 pr-8 outline-none focus:border-pink-400 text-gray-800 placeholder:text-gray-400 disabled:opacity-50"
-            />
+            <input type="text" value={query} onChange={e => setQuery(e.target.value)} onKeyDown={e => e.key === 'Enter' && !e.nativeEvent.isComposing && !isLoading && handleSearch()} placeholder="秋葉原、アイドルなど" ref={inputRef} disabled={isLoading} className="w-full bg-white border border-pink-200 rounded-lg px-4 py-2 pr-8 outline-none focus:border-pink-400 text-gray-800 placeholder:text-gray-400 disabled:opacity-50" />
             {query && !isLoading && (
               <button
-                onClick={() => { setQuery(''); inputRef.current?.focus(); }}
-                className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer"
-              >
+                onClick={() => {
+                  setQuery('');
+                  inputRef.current?.focus();
+                }}
+                className="absolute right-2 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 cursor-pointer">
                 ✕
               </button>
             )}
           </div>
-          <button
-            onClick={handleSearch}
-            disabled={isLoading}
-            className={`text-white px-6 py-2 rounded-lg transition-all duration-300 active:scale-95 ${isLoading ? 'bg-pink-300 cursor-not-allowed' : 'bg-pink-500 hover:bg-pink-600 cursor-pointer'}`}
-          >
+          <button onClick={handleSearch} disabled={isLoading} className={`text-white px-6 py-2 rounded-lg transition-all duration-300 active:scale-95 ${isLoading ? 'bg-pink-300 cursor-not-allowed' : 'bg-pink-500 hover:bg-pink-600 cursor-pointer'}`}>
             探す
           </button>
         </div>
       </div>
 
       {isLoading && (
-        <p className="mt-8 text-pink-400 text-sm">おすすめを探しています<span className="inline-block w-6 text-left">{dots}</span></p>
+        <p className="mt-8 text-pink-400 text-sm animate-pulse">
+          おすすめを探しています<span className="inline-block w-6 text-left">{dots}</span>
+        </p>
       )}
 
-      {error && (
-        <p className="mt-8 w-full max-w-lg text-sm text-pink-500">{error}</p>
-      )}
+      {error && <p className="mt-8 w-full max-w-lg text-sm text-pink-500">{error}</p>}
 
       {shop && (
         <>
           <p className="mt-8 w-full max-w-lg text-sm text-pink-500">{displayedReason}</p>
-          <div
-            className="mt-4 mb-48 w-full max-w-lg bg-white rounded-xl shadow p-6 transition-all duration-500"
-            style={{ opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(12px)' }}
-          >
+          <div className="mt-4 mb-48 w-full max-w-lg bg-white rounded-xl shadow p-6 transition-all duration-500" style={{ opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(12px)' }}>
             <div className="flex flex-wrap gap-1 mb-3">
               <span className="text-xs bg-gray-100 text-gray-500 px-3 py-1 rounded-full border border-gray-200">{shop.area}</span>
             </div>
             <h2 className="text-lg font-bold text-pink-500">{shop.name}</h2>
-            {shop.concepts?.length > 0 && (
-              <p className="text-xs text-pink-400 mt-1">
-                {shop.concepts.join('・')}
-              </p>
-            )}
+            {shop.concepts?.length > 0 && <p className="text-xs text-pink-400 mt-1">{shop.concepts.join('・')}</p>}
             <dl className="mt-3 text-sm text-gray-500 space-y-1">
               <div className="flex gap-3">
                 <dt className="w-20 shrink-0 font-medium text-gray-400">最寄り駅</dt>
