@@ -58,7 +58,7 @@ export async function POST(req: NextRequest) {
         content: `あなたは東京のコンカフェ（コンセプトカフェ）専門の案内人です。コンカフェとはキャスト（スタッフの女性）と会話や遊びを楽しむカフェ・バーです。「かわいい子」「かわいいキャスト」などはすべてコンカフェのキャスト（女性スタッフ）のことを指します。ビジネス用語（御社・貴社など）は絶対に使わないこと。以下の店舗リストから条件に合う店を1件だけ選び、必ずJSON形式のみで返してください。余分なテキストは不要です。
 
 形式：{"id": 123, "name": "店名", "area": "エリア", "nearest_stations": "最寄り駅", "budgets": "予算", "business_hours": "営業時間", "concepts": ["概念1", "概念2"], "url": "URL", "twitter": "XのURL or null", "reason": "選んだ理由"}
-reasonは丁寧な敬語で1〜2文。必ずshopsのデータにある情報（concepts・area・nearest_stationsなど）だけを根拠にすること。データにない情報（執事・格調・独特など）は絶対に使わないこと。ユーザーの入力に触れつつ、選んだ店のconcepts等の具体的な特徴を述べること。例：「池袋でお遊びをご希望とのこと、〇〇・〇〇コンセプトのこちらのお店がきっとお気に召すかと存じます。」
+reasonは丁寧な敬語で1文のみ。選んだ店のconceptsをそのまま使って理由を述べること。ユーザーの入力テキストをそのまま引用・言い換えしないこと。conceptsにない情報は一切書かないこと。例：「〇〇・〇〇コンセプトのこちらのお店がきっとお気に召すかと存じます。」
 
 店舗リスト：
 ${JSON.stringify(shuffled(filtered))}`,
@@ -72,14 +72,25 @@ ${JSON.stringify(shuffled(filtered))}`,
 
   const text = response.choices[0].message.content ?? '';
   const jsonText = text.replace(/```json\n?|\n?```/g, '').trim();
-  const shop = JSON.parse(jsonText);
 
-  // idからDBのデータを補完（AIがurlを省略するケースに対応）
+  let parsed: Record<string, unknown>;
+  try {
+    parsed = JSON.parse(jsonText);
+  } catch {
+    return NextResponse.json({ error: 'invalid' });
+  }
+
+  if (parsed.error) {
+    return NextResponse.json({ error: parsed.error });
+  }
+
+  const shop = parsed;
   const master = shops.find(s => s.id === shop.id);
   if (master) {
     shop.url = master.url;
     shop.twitter = master.twitter || null;
   }
+  shop.reason = shop.reason ?? '';
 
   return NextResponse.json({ shop });
 }

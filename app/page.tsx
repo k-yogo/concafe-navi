@@ -16,6 +16,7 @@ export default function Home() {
     reason: string;
   }>(null);
   const [isLoading, setIsLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [displayedReason, setDisplayedReason] = useState('');
   const [dots, setDots] = useState('');
   const [visible, setVisible] = useState(false);
@@ -39,11 +40,12 @@ export default function Home() {
     requestAnimationFrame(() => {
       requestAnimationFrame(() => setVisible(true));
     });
+    const reason = shop.reason ?? '';
     let i = 0;
     const timer = setInterval(() => {
-      setDisplayedReason(shop.reason.slice(0, i + 1));
+      setDisplayedReason(reason.slice(0, i + 1));
       i++;
-      if (i >= shop.reason.length) clearInterval(timer);
+      if (i >= reason.length) clearInterval(timer);
     }, 40);
     return () => clearInterval(timer);
   }, [shop]);
@@ -51,13 +53,21 @@ export default function Home() {
   async function handleSearch() {
     setIsLoading(true);
     setShop(null);
+    setError(null);
+    setDisplayedReason('');
     const res = await fetch('/api/recommend', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ query }),
     });
     const data = await res.json();
-    setShop(data.shop);
+    if (data.error) {
+      setError('コンカフェ探しに関する内容を入力してください。');
+      setShop(null);
+    } else {
+      setError(null);
+      setShop(data.shop);
+    }
     setIsLoading(false);
   }
 
@@ -75,6 +85,8 @@ export default function Home() {
         >
           東京コンカフェナビ
         </button>
+
+        <p className="text-sm text-gray-400 mb-6 text-center">エリアやコンセプトを入力すると、東京のコンカフェを1件ご紹介します。</p>
 
         <div className="w-full flex gap-2">
           <div className="relative flex-1">
@@ -109,6 +121,10 @@ export default function Home() {
 
       {isLoading && (
         <p className="mt-8 text-pink-400 text-sm">おすすめを探しています<span className="inline-block w-6 text-left">{dots}</span></p>
+      )}
+
+      {error && (
+        <p className="mt-8 w-full max-w-lg text-sm text-pink-500">{error}</p>
       )}
 
       {shop && (
