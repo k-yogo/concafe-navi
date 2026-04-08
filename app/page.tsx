@@ -96,7 +96,7 @@ export default function Home() {
             setQuery('');
             setDisplayedReason('');
           }}
-          className="mb-8 text-3xl sm:text-4xl font-black tracking-wider text-pink-500 text-center cursor-pointer">
+          className="mb-8 text-3xl sm:text-4xl font-bold tracking-wider text-pink-500 text-center cursor-pointer">
           東京コンカフェナビ
         </button>
 
