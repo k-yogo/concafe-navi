@@ -103,7 +103,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-pink-50 flex flex-col items-center p-6">
-      <div className={`w-full max-w-lg flex flex-col items-center transition-all duration-1000 ${hasResult ? 'sm:mt-24 mt-[25dvh]' : ''}`} style={{ marginTop: '35dvh' }}>
+      <div className={`w-full max-w-lg flex flex-col items-center transition-all duration-1000 ${hasResult ? 'sm:mt-24 mt-[25dvh]' : 'mt-[35dvh]'}`}>
         <h1 className="mb-8">
           <button
             onClick={() => {
