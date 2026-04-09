@@ -91,6 +91,7 @@ ${JSON.stringify(shuffled(filtered))}`,
   }
   shop.url = master.url;
   shop.twitter = master.twitter || null;
+  shop.logo_filename = master.logo_filename;
   shop.reason = shop.reason ?? '';
 
   return NextResponse.json({ shop });

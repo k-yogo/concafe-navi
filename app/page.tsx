@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 
 export default function Home() {
   const [query, setQuery] = useState('');
@@ -13,6 +14,7 @@ export default function Home() {
     concepts: string[];
     url: string;
     twitter: string | null;
+    logo_filename: string;
     reason: string;
   }>(null);
   const [isLoading, setIsLoading] = useState(false);
@@ -145,10 +147,23 @@ export default function Home() {
         <>
           <p className="mt-8 w-full max-w-lg text-sm text-pink-500">{displayedReason}</p>
           <div className="mt-4 mb-48 w-full max-w-lg bg-white rounded-xl shadow p-6 transition-all duration-500" style={{ opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(12px)' }}>
-            <div className="flex flex-wrap gap-1 mb-3">
-              <span className="text-xs bg-gray-100 text-gray-500 px-3 py-1 rounded-full border border-gray-200">{shop.area}</span>
+            <div className="flex items-start gap-4 mb-3">
+              {shop.logo_filename && (
+                <Image
+                  src={`https://img.con-cafe.jp/upload/${shop.logo_filename}`}
+                  alt={`${shop.name} ロゴ`}
+                  width={64}
+                  height={64}
+                  className="rounded-lg object-cover shrink-0"
+                />
+              )}
+              <div className="flex flex-col gap-1">
+                <div className="flex flex-wrap gap-1">
+                  <span className="text-xs bg-gray-100 text-gray-500 px-3 py-1 rounded-full border border-gray-200">{shop.area}</span>
+                </div>
+                <h2 className="text-lg font-bold text-pink-500">{shop.name}</h2>
+              </div>
             </div>
-            <h2 className="text-lg font-bold text-pink-500">{shop.name}</h2>
             {shop.concepts?.length > 0 && <p className="text-xs text-pink-400 mt-1">{shop.concepts.join('・')}</p>}
             <dl className="mt-3 text-sm text-gray-500 space-y-1">
               <div className="flex gap-3">
