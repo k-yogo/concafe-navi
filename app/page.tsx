@@ -26,6 +26,7 @@ export default function Home() {
   const inputRef = useRef<HTMLInputElement>(null);
   const isComposingRef = useRef(false);
   const lastCompositionEnd = useRef(0);
+  const abortControllerRef = useRef<AbortController | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -63,26 +64,37 @@ export default function Home() {
   }, [shop]);
 
   async function handleSearch() {
+    abortControllerRef.current?.abort();
+    const controller = new AbortController();
+    abortControllerRef.current = controller;
+
     setIsLoading(true);
     setShop(null);
     setError(null);
     setDisplayedReason('');
-    const res = await fetch('/api/recommend', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ query }),
-    });
-    const data = await res.json();
-    if (data.error) {
-      if (data.error === 'not_found') {
-        setError('ご希望のエリアには該当するお店が見つかりませんでした。他のエリアや条件でお試しください。');
+    try {
+      const res = await fetch('/api/recommend', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ query }),
+        signal: controller.signal,
+      });
+      const data = await res.json();
+      if (data.error) {
+        if (data.error === 'not_found') {
+          setError('ご希望のエリアには該当するお店が見つかりませんでした。他のエリアや条件でお試しください。');
+        } else {
+          setError('お探しのお店が見つかりませんでした。別の条件でお試しください。');
+        }
+        setShop(null);
       } else {
+        setError(null);
+        setShop(data.shop);
+      }
+    } catch (e) {
+      if ((e as Error).name !== 'AbortError') {
         setError('お探しのお店が見つかりませんでした。別の条件でお試しください。');
       }
-      setShop(null);
-    } else {
-      setError(null);
-      setShop(data.shop);
     }
     setIsLoading(false);
   }
@@ -92,15 +104,24 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-pink-50 flex flex-col items-center p-6">
       <div className="w-full max-w-lg flex flex-col items-center transition-all duration-500" style={{ marginTop: hasResult ? '6rem' : '35vh' }}>
-        <button
-          onClick={() => {
-            setShop(null);
-            setQuery('');
-            setDisplayedReason('');
-          }}
-          className="mb-8 text-3xl sm:text-4xl font-bold tracking-wider text-pink-500 text-center cursor-pointer">
-          東京コンカフェナビ
-        </button>
+        <h1 className="mb-8">
+          <button
+            onClick={() => {
+              abortControllerRef.current?.abort();
+              setIsLoading(false);
+              setShop(null);
+              setQuery('');
+              setDisplayedReason('');
+              setError(null);
+            }}
+            className="text-3xl sm:text-5xl font-extrabold tracking-widest text-pink-500 text-center cursor-pointer"
+            style={{
+              fontFamily: 'var(--font-m-plus-rounded)',
+              textShadow: '0 3px 0 #f9a8d4, 0 6px 12px rgba(236, 72, 153, 0.25)',
+            }}>
+            東京コンカフェナビ
+          </button>
+        </h1>
 
         <p className="text-sm text-gray-400 mb-6 text-center">エリアやコンセプトを入力すると、東京のコンカフェを1件ご紹介します。</p>
 
