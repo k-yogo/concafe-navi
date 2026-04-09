@@ -152,8 +152,8 @@ export default function Home() {
                 <Image
                   src={`https://img.con-cafe.jp/upload/${shop.logo_filename}`}
                   alt={`${shop.name} ロゴ`}
-                  width={64}
-                  height={64}
+                  width={76}
+                  height={76}
                   className="rounded-lg object-cover shrink-0"
                 />
               )}
