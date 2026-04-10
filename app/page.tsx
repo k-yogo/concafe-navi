@@ -219,6 +219,9 @@ export default function Home() {
           </div>
         </>
       )}
+      <footer className="mt-auto pt-12 pb-6 text-xs text-gray-400 text-center">
+        店舗情報は <a href="https://con-cafe.jp" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600">con-cafe.jp</a> のデータを参照しています。
+      </footer>
     </main>
   );
 }
