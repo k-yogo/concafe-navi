@@ -103,7 +103,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-pink-50 flex flex-col items-center p-6">
-      <div className={`w-full max-w-lg flex flex-col items-center transition-all duration-1000 ${hasResult ? 'sm:mt-24 mt-[20dvh]' : 'mt-[35dvh]'}`}>
+      <div className={`w-full max-w-lg flex flex-col items-center transition-all duration-1000 ${hasResult ? 'sm:mt-24 mt-[10dvh]' : 'mt-[35dvh]'}`}>
         <h1 className="mb-8">
           <button
             onClick={() => {
@@ -220,7 +220,11 @@ export default function Home() {
         </>
       )}
       <footer className="mt-auto pt-12 pb-6 text-xs text-gray-400 text-center">
-        店舗情報は <a href="https://con-cafe.jp" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600">con-cafe.jp</a> のデータを参照しています。
+        店舗情報は{' '}
+        <a href="https://con-cafe.jp" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600">
+          con-cafe.jp
+        </a>{' '}
+        のデータを参照しています。
       </footer>
     </main>
   );
