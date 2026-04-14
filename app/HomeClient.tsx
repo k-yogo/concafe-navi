@@ -196,17 +196,17 @@ export default function HomeClient() {
         </div>
 
         {isLoading && (
-          <p className="text-pink-400 text-sm animate-pulse">
+          <p className="mb-4 text-pink-400 text-sm animate-pulse">
             おすすめを探しています<span className="inline-block w-6 text-left">{dots}</span>
           </p>
         )}
 
-        {error && <p className="w-full max-w-lg text-sm text-pink-500">{error}</p>}
+        {error && <p className="mb-4 w-full max-w-lg text-sm text-pink-500">{error}</p>}
 
         {shop && (
           <>
-            {displayedReason && <p className="w-full max-w-lg text-sm text-pink-500">{displayedReason}</p>}
-            <div className="mt-4 mb-48 w-full max-w-lg bg-white rounded-xl shadow p-6 transition-all duration-500 relative" style={{ opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(12px)' }}>
+            {displayedReason && <p className="mb-4 w-full max-w-lg text-sm text-pink-500">{displayedReason}</p>}
+            <div className="mb-48 w-full max-w-lg bg-white rounded-xl shadow p-6 transition-all duration-500 relative" style={{ opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(12px)' }}>
               <div className="absolute top-6 right-6">
                 <button
                   onClick={() => {
