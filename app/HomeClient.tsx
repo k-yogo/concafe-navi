@@ -134,7 +134,7 @@ export default function HomeClient() {
   return (
     <>
       <main className="flex-1 bg-pink-50 flex flex-col items-center p-6">
-        <div className={`w-full max-w-lg flex flex-col items-center transition-all duration-1000 ${hasResult ? 'sm:mt-24 mt-[6dvh]' : 'mt-[30dvh]'}`}>
+        <div className={`w-full max-w-lg flex flex-col items-center transition-all duration-1000 ${hasResult ? 'sm:mt-24 mt-[4dvh]' : 'mt-[30dvh]'}`}>
           <h1 className="mb-8">
             <button
               onClick={() => {
@@ -205,7 +205,7 @@ export default function HomeClient() {
 
         {shop && (
           <>
-            <p className="w-full max-w-lg text-sm text-pink-500">{displayedReason}</p>
+            {displayedReason && <p className="w-full max-w-lg text-sm text-pink-500">{displayedReason}</p>}
             <div className="mt-4 mb-48 w-full max-w-lg bg-white rounded-xl shadow p-6 transition-all duration-500 relative" style={{ opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(12px)' }}>
               <div className="absolute top-6 right-6">
                 <button
