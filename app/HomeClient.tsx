@@ -75,8 +75,10 @@ export default function HomeClient() {
   useEffect(() => {
     if (!shop) {
       setVisible(false);
+      document.title = '東京コンカフェナビ';
       return;
     }
+    document.title = `${shop.name} - 東京コンカフェナビ`;
     setVisible(false);
     setDisplayedReason('');
     requestAnimationFrame(() => {
