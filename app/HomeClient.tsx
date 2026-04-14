@@ -142,7 +142,7 @@ export default function HomeClient() {
 
           <p className="text-sm text-gray-400 mb-6 text-center">エリアやコンセプトを入力すると、東京のコンカフェを1件ご紹介します。</p>
 
-          <div className="w-full flex gap-2">
+          <div className="w-full flex gap-2 mb-8">
             <div className="relative flex-1">
               <input
                 type="text"
@@ -181,16 +181,16 @@ export default function HomeClient() {
         </div>
 
         {isLoading && (
-          <p className="mt-8 text-pink-400 text-sm animate-pulse">
+          <p className="text-pink-400 text-sm animate-pulse">
             おすすめを探しています<span className="inline-block w-6 text-left">{dots}</span>
           </p>
         )}
 
-        {error && <p className="mt-8 w-full max-w-lg text-sm text-pink-500">{error}</p>}
+        {error && <p className="w-full max-w-lg text-sm text-pink-500">{error}</p>}
 
         {shop && (
           <>
-            <p className="mt-8 w-full max-w-lg text-sm text-pink-500">{displayedReason}</p>
+            <p className="w-full max-w-lg text-sm text-pink-500">{displayedReason}</p>
             <div className="mt-4 mb-48 w-full max-w-lg bg-white rounded-xl shadow p-6 transition-all duration-500 relative" style={{ opacity: visible ? 1 : 0, transform: visible ? 'translateY(0)' : 'translateY(12px)' }}>
               <div className="absolute top-6 right-6">
                 <button
@@ -258,7 +258,7 @@ export default function HomeClient() {
             </div>
           </>
         )}
-        {copied && <div className="fixed bottom-14 left-1/2 -translate-x-1/2 bg-pink-400 text-white text-sm px-5 py-2.5 rounded-full shadow-lg pointer-events-none">リンクをコピーしました</div>}
+        {copied && <div className="fixed bottom-20 left-1/2 -translate-x-1/2 bg-pink-400 text-white text-sm px-5 py-2.5 rounded-full shadow-lg pointer-events-none">リンクをコピーしました</div>}
         <footer className="mt-auto py-6 text-xs text-gray-400 text-center bg-pink-50">
           店舗情報は{' '}
           <a href="https://con-cafe.jp" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600">
