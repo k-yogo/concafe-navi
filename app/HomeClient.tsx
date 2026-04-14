@@ -120,7 +120,7 @@ export default function HomeClient() {
   return (
     <>
       <main className="flex-1 bg-pink-50 flex flex-col items-center p-6">
-        <div className={`w-full max-w-lg flex flex-col items-center transition-all duration-1000 ${hasResult ? 'sm:mt-24 mt-[18dvh]' : 'mt-[35dvh]'}`}>
+        <div className={`w-full max-w-lg flex flex-col items-center transition-all duration-1000 ${hasResult ? 'sm:mt-24 mt-[12dvh]' : 'mt-[30dvh]'}`}>
           <h1 className="mb-8">
             <button
               onClick={() => {
