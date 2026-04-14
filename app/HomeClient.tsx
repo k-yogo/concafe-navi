@@ -30,12 +30,9 @@ export default function HomeClient() {
   const lastCompositionEnd = useRef(0);
   const abortControllerRef = useRef<AbortController | null>(null);
 
-  useEffect(() => {
-    setMounted(true);
-    const params = new URLSearchParams(window.location.search);
-    const shopId = params.get('shop');
-    if (!shopId) return;
+  function loadShopById(shopId: string) {
     setIsLoading(true);
+    setError(null);
     fetch(`/api/shop/${shopId}`)
       .then(r => r.json())
       .then(data => {
@@ -44,6 +41,24 @@ export default function HomeClient() {
       })
       .catch(() => setError('お探しのお店が見つかりませんでした。別の条件でお試しください。'))
       .finally(() => setIsLoading(false));
+  }
+
+  useEffect(() => {
+    setMounted(true);
+    const shopId = new URLSearchParams(window.location.search).get('shop');
+    if (shopId) loadShopById(shopId);
+
+    const handlePopState = () => {
+      const id = new URLSearchParams(window.location.search).get('shop');
+      if (id) {
+        loadShopById(id);
+      } else {
+        setShop(null);
+        setError(null);
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
   useEffect(() => {
@@ -60,10 +75,8 @@ export default function HomeClient() {
   useEffect(() => {
     if (!shop) {
       setVisible(false);
-      window.history.replaceState(null, '', '/');
       return;
     }
-    window.history.replaceState(null, '', `?shop=${shop.id}`);
     setVisible(false);
     setDisplayedReason('');
     requestAnimationFrame(() => {
@@ -106,6 +119,7 @@ export default function HomeClient() {
       } else {
         setError(null);
         setShop(data.shop);
+        window.history.pushState(null, '', `?shop=${data.shop.id}`);
       }
     } catch (e) {
       if ((e as Error).name !== 'AbortError') {
@@ -130,6 +144,7 @@ export default function HomeClient() {
                 setQuery('');
                 setDisplayedReason('');
                 setError(null);
+                window.history.pushState(null, '', '/');
               }}
               className="text-3xl sm:text-5xl font-extrabold tracking-widest text-pink-500 text-center cursor-pointer"
               style={{
@@ -258,7 +273,7 @@ export default function HomeClient() {
             </div>
           </>
         )}
-        {copied && <div className="fixed bottom-20 left-1/2 -translate-x-1/2 bg-pink-400 text-white text-sm px-5 py-2.5 rounded-full shadow-lg pointer-events-none">リンクをコピーしました</div>}
+        {copied && <div className="fixed bottom-20 left-1/2 -translate-x-1/2 bg-pink-400 text-white text-sm px-5 py-2.5 rounded-full shadow-lg pointer-events-none whitespace-nowrap">リンクをコピーしました</div>}
         <footer className="mt-auto py-6 text-xs text-gray-400 text-center bg-pink-50">
           店舗情報は{' '}
           <a href="https://con-cafe.jp" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600">
