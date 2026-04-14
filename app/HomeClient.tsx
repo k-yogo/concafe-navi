@@ -275,7 +275,7 @@ export default function HomeClient() {
             </div>
           </>
         )}
-        {copied && <div className="fixed bottom-20 left-1/2 -translate-x-1/2 bg-pink-400 text-white text-sm px-5 py-2.5 rounded-full shadow-lg pointer-events-none whitespace-nowrap">リンクをコピーしました</div>}
+        {copied && <div className="fixed bottom-6 left-1/2 -translate-x-1/2 bg-pink-400 text-white text-sm px-5 py-2.5 rounded-full shadow-lg pointer-events-none whitespace-nowrap">リンクをコピーしました</div>}
         <footer className="mt-auto py-6 text-xs text-gray-400 text-center bg-pink-50">
           店舗情報は{' '}
           <a href="https://con-cafe.jp" target="_blank" rel="noopener noreferrer" className="underline hover:text-gray-600">
