@@ -37,9 +37,9 @@ export default function HomeClient() {
       .then(r => r.json())
       .then(data => {
         if (data.shop) setShop({ ...data.shop, reason: '' });
-        else setError('お探しのお店が見つかりませんでした。別の条件でお試しください。');
+        else setError('お探しの条件ではお店が見つかりませんでした。別の条件でお試しください。');
       })
-      .catch(() => setError('お探しのお店が見つかりませんでした。別の条件でお試しください。'))
+      .catch(() => setError('お探しの条件ではお店が見つかりませんでした。別の条件でお試しください。'))
       .finally(() => setIsLoading(false));
   }
 
