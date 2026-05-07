@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "npx tsx --env-file=.env.local scripts/fetch-shops.ts && next build",
+    "build": "npx tsx scripts/fetch-shops.ts && next build",
     "start": "next start",
     "lint": "eslint"
   },
