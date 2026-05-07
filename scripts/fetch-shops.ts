@@ -1,4 +1,4 @@
-import { writeFileSync } from 'fs';
+import { writeFileSync, mkdirSync } from 'fs';
 
 type RawShop = {
   id: number;
@@ -58,6 +58,7 @@ async function fetchAllShops() {
     };
   });
 
+  mkdirSync('data', { recursive: true });
   writeFileSync('data/shops.json', JSON.stringify(simplified, null, 2));
   console.log(`Total: ${simplified.length} shops → data/shops.json に保存しました！`);
 }
