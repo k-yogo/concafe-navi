@@ -4,7 +4,7 @@
 ![スクリーンショット](docs/screenshot.png)
 
 ## URL
-https://concafe.yogo.dev/
+https://concafe.yogo.dev
 
 ## 使用技術
 - Next.js 16 / React 19 / TypeScript
