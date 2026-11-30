@@ -157,7 +157,11 @@ export default function HomeClient() {
             </button>
           </h1>
 
-          <p className="text-sm text-gray-400 mb-6 text-center">エリアやコンセプトを入力すると、東京のコンカフェを1件ご紹介します。</p>
+          <p className="text-sm text-gray-400 mb-6 text-center">
+            エリアやコンセプトを入力すると、東京のコンカフェを1件ご紹介します。
+            <br />
+            何も入力せずに「探す」を押すと、ランダムでご紹介します。
+          </p>
 
           <div className="w-full flex gap-2 mb-8">
             <div className="relative flex-1">
@@ -268,7 +272,7 @@ export default function HomeClient() {
                     X (Twitter) →
                   </a>
                 )}
-                <a href={`https://www.google.com/search?q=${encodeURIComponent(shop.name)}`} target="_blank" rel="noopener noreferrer" className="text-gray-400 text-sm hover:underline">
+                <a href={`https://www.google.com/search?q=${encodeURIComponent(`${shop.name} コンカフェ`)}`} target="_blank" rel="noopener noreferrer" className="text-gray-400 text-sm hover:underline">
                   Google →
                 </a>
               </div>
