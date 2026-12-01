@@ -3,6 +3,13 @@
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 
+const MIN_LOADING_MS = 1500;
+const MAX_LOADING_MS = 2500;
+
+function wait(ms: number) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
 export default function HomeClient() {
   const [query, setQuery] = useState('');
   const [shop, setShop] = useState<null | {
@@ -104,12 +111,17 @@ export default function HomeClient() {
     setError(null);
     setDisplayedReason('');
     try {
-      const res = await fetch('/api/recommend', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ query }),
-        signal: controller.signal,
-      });
+      const minLoading = MIN_LOADING_MS + Math.random() * (MAX_LOADING_MS - MIN_LOADING_MS);
+      const [res] = await Promise.all([
+        fetch('/api/recommend', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query }),
+          signal: controller.signal,
+        }),
+        wait(minLoading),
+      ]);
+      if (controller.signal.aborted) return;
       const data = await res.json();
       if (data.error) {
         if (data.error === 'not_found') {
