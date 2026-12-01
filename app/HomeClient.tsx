@@ -27,6 +27,7 @@ export default function HomeClient() {
   }>(null);
   const [copied, setCopied] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isRestoring, setIsRestoring] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [displayedReason, setDisplayedReason] = useState('');
   const [dots, setDots] = useState('');
@@ -38,7 +39,7 @@ export default function HomeClient() {
   const abortControllerRef = useRef<AbortController | null>(null);
 
   function loadShopById(shopId: string) {
-    setIsLoading(true);
+    setIsRestoring(true);
     setError(null);
     fetch(`/api/shop/${shopId}`)
       .then(r => r.json())
@@ -47,7 +48,7 @@ export default function HomeClient() {
         else setError('お探しのお店が見つかりませんでした。別の条件でお試しください。');
       })
       .catch(() => setError('お探しのお店が見つかりませんでした。別の条件でお試しください。'))
-      .finally(() => setIsLoading(false));
+      .finally(() => setIsRestoring(false));
   }
 
   useEffect(() => {
@@ -143,7 +144,7 @@ export default function HomeClient() {
     setIsLoading(false);
   }
 
-  const hasResult = mounted && (shop || isLoading);
+  const hasResult = mounted && (shop || isLoading || isRestoring);
 
   return (
     <>
