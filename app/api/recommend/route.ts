@@ -1,19 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server';
 import OpenAI from 'openai';
 import shops from '@/data/shops.json';
+import { pickOne, shuffled } from '@/lib/random';
+import { buildReason } from './reasons';
+
+type Shop = (typeof shops)[number];
 
 const client = new OpenAI({
   apiKey: process.env.OPENAI_API_KEY,
 });
-
-function shuffled<T>(arr: T[]): T[] {
-  const a = [...arr];
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j], a[i]];
-  }
-  return a;
-}
 
 // エリア名とそれにマッチするキーワードのマップ
 const AREA_KEYWORDS: { area: string; keywords: string[] }[] = [
@@ -46,22 +41,38 @@ function filterShopsByQuery(query: string) {
   return shops.filter(s => s.area === matched.area);
 }
 
-export async function POST(req: NextRequest) {
-  const { query } = await req.json();
-  const filtered = filterShopsByQuery(query);
+function toResponse(shop: Shop) {
+  return NextResponse.json({
+    shop: {
+      ...shop,
+      twitter: shop.twitter || null,
+      reason: buildReason(shop.concepts),
+    },
+  });
+}
+
+async function pickShopWithAI(query: string, candidates: Shop[]): Promise<number | null> {
+  const list = shuffled(candidates).map(s => ({
+    id: s.id,
+    name: s.name,
+    area: s.area,
+    nearest_stations: s.nearest_stations,
+    budgets: s.budgets,
+    business_hours: s.business_hours,
+    concepts: s.concepts,
+  }));
 
   const response = await client.chat.completions.create({
     model: 'gpt-4o-mini',
     messages: [
       {
         role: 'system',
-        content: `あなたは東京のコンカフェ（コンセプトカフェ）専門の案内人です。コンカフェとはキャスト（スタッフの女性）と会話や遊びを楽しむカフェ・バーです。「かわいい子」「かわいいキャスト」などはすべてコンカフェのキャスト（女性スタッフ）のことを指します。ビジネス用語（御社・貴社など）は絶対に使わないこと。以下の店舗リストから条件に合う店を1件だけ選び、必ずJSON形式のみで返してください。余分なテキストは不要です。リストは毎回ランダムに並べ替えられている。エリア以外の具体的な条件（コンセプト・雰囲気・予算など）がユーザーから指定されていない場合は、必ずリストの1番目の店を選ぶこと。情報の充実度・知名度・予算の有無で比較・判断してはいけない。具体的な条件がある場合のみ、その条件に最も合う店を選ぶこと。予算・営業時間などのフィールドが空欄であっても、その店の優先度を下げてはいけない。データの欠損は選択の基準にしない。条件を満たす店が複数ある場合は、さらに優劣をつけず、リストの1番目の店を選ぶこと。
+        content: `あなたは東京のコンカフェ（コンセプトカフェ）専門の案内人です。コンカフェとはキャスト（スタッフの女性）と会話や遊びを楽しむカフェ・バーです。「かわいい子」「かわいいキャスト」などはすべてコンカフェのキャスト（女性スタッフ）のことを指します。以下の店舗リストから条件に合う店を1件だけ選び、必ずJSON形式のみで返してください。余分なテキストは不要です。リストは毎回ランダムに並べ替えられている。エリア以外の具体的な条件（コンセプト・雰囲気・予算など）がユーザーから指定されていない場合は、必ずリストの1番目の店を選ぶこと。情報の充実度・知名度・予算の有無で比較・判断してはいけない。具体的な条件がある場合のみ、その条件に最も合う店を選ぶこと。予算・営業時間などのフィールドが空欄であっても、その店の優先度を下げてはいけない。データの欠損は選択の基準にしない。条件を満たす店が複数ある場合は、さらに優劣をつけず、リストの1番目の店を選ぶこと。
 
-形式：{"id": 123, "name": "店名", "area": "エリア", "nearest_stations": "最寄り駅", "budgets": "予算", "business_hours": "営業時間", "concepts": ["概念1", "概念2"], "url": "URL", "twitter": "XのURL or null", "reason": "選んだ理由"}
-reasonは丁寧な敬語で1文のみ。選んだ店のconceptsをそのまま使って理由を述べること。ユーザーの入力テキストをそのまま引用・言い換えしないこと。conceptsにない情報は一切書かないこと。例：「“〇〇・〇〇”がコンセプトのお店です。きっとお客様のお気に召すかと存じます。」
+形式：{"id": 123}
 
 店舗リスト：
-${JSON.stringify(shuffled(filtered))}`,
+${JSON.stringify(list)}`,
       },
       {
         role: 'user',
@@ -73,26 +84,31 @@ ${JSON.stringify(shuffled(filtered))}`,
   const text = response.choices[0].message.content ?? '';
   const jsonText = text.replace(/```json\n?|\n?```/g, '').trim();
 
-  let parsed: Record<string, unknown>;
   try {
-    parsed = JSON.parse(jsonText);
+    const parsed = JSON.parse(jsonText);
+    return typeof parsed.id === 'number' ? parsed.id : null;
   } catch {
+    return null;
+  }
+}
+
+export async function POST(req: NextRequest) {
+  const body = await req.json();
+  const query = typeof body.query === 'string' ? body.query.trim() : '';
+
+  if (!query) {
+    return toResponse(pickOne(shops));
+  }
+
+  const id = await pickShopWithAI(query, filterShopsByQuery(query));
+  if (id === null) {
     return NextResponse.json({ error: 'invalid' });
   }
 
-  if (parsed.error) {
-    return NextResponse.json({ error: parsed.error });
+  const shop = shops.find(s => s.id === id);
+  if (!shop) {
+    return NextResponse.json({ error: 'not_found' });
   }
 
-  const shop = parsed;
-  const master = shops.find(s => s.id === shop.id);
-  if (!master) {
-    return NextResponse.json({ error: 'not_found', reason: shop.reason ?? '' });
-  }
-  shop.url = master.url;
-  shop.twitter = master.twitter || null;
-  shop.logo_filename = master.logo_filename;
-  shop.reason = shop.reason ?? '';
-
-  return NextResponse.json({ shop });
+  return toResponse(shop);
 }
